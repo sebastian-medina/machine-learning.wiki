@@ -18,6 +18,41 @@ for i in df.columns:
  - create additional df from current df (with example above): `top_column_name_df = pd.DataFrame(top_column_name)`
  - rename column name: `df.rename(columns={'':''}, inplace=True)`
  - techniques for filtering out values, e.g. visualizing without outliers: `df_new = df[df.column < 1000]`
+ - techniques: catching repeated substrings in columns such as 'name': 
+```
+from collections import Counter
+
+# empty list to put name strings
+_names_ = []
+
+# append all names
+for name in df.name:
+    _names_.append(name)
+
+# func to split all strings into separate strings
+def split_name(name):
+    spl = str(name).split()
+    return spl
+
+# empty list for count of substrings (words)
+_names_for_count_ = []
+
+# get name str, use split func, append to list above
+for x in _names_:
+    for word in split_name(x):
+        word = word.lower()
+        _names_for_count_.append(word)
+
+# top 25 for viz
+top_25 = Counter(_names_for_count_).most_common()
+top_25 = top_25[0:25]
+
+# new df for viz
+sub_25 = pd.DataFrame(top_25)
+sub_25.rename(columns={0: 'Words', 1: 'Count'}, inplace=True)
+sub_25.head()
+```
+ - nr. largest of a column (top 10 for ex): `df_ = df.nlargest(10, 'column_name')`
 
 
 ### Data Visualization
@@ -40,4 +75,11 @@ viz_3 = sns.catplot(x='neighbourhood', hue='neighbourhood_group', col='room_type
     data=sub_7, kind='count')    
     
 viz_3.set_xticklabels(rotation=90)    
+```
+ - scatterplot - plotting map style (usually need longitude & latitude)
+```
+viz_4 = sub_6.plot(kind='scatter', x='longitude', y='latitude', label='availability_365', c='price', cmap=plt.get_cmap('jet'),  
+  colorbar=True, alpha=0.4, figsize=(10,8))
+
+viz_4.legend()
 ```
