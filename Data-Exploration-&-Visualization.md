@@ -6,6 +6,7 @@
  - check dataset shape (rows x cols): `df.shape`
  - check number of records: `len(df)`
  - check type of columns in dataset: `df.types`
+ - examine continuous (numerical) values: `df.describe()`
  - examine missing values: `df.isnull().sum()`
  - dropping columns: `df.drop(['',''], axis=1, inplace=True)`
  - dropping duplicates - check: `df.duplicated()` & action: `df.drop_duplicates(inplace=True)`
