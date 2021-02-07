@@ -87,3 +87,19 @@ viz_4 = sub_6.plot(kind='scatter', x='longitude', y='latitude', label='availabil
 
 viz_4.legend()
 ```
+ - correlation matrix:
+```
+corr = df.corr(method='kendall')
+plt.figure(figsize=(15,8))
+sns.heatmap(corr, annot=True)
+df.columns
+```
+ - Field count for bar viz:
+```
+df['column_name'].unique()
+
+sns.countplot(df['column_name'], palette="plasma")
+fig = plt.gcf()
+fig.set_size_inches(10,10)
+plt.title('title column')
+```
