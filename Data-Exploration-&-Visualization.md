@@ -11,6 +11,7 @@
  - dropping columns: `df.drop(['',''], axis=1, inplace=True)`
  - dropping duplicates - check: `df.duplicated()` & action: `df.drop_duplicates(inplace=True)`
  - replace NaNs with 0s: `df.fillna({'': 0}, inplace=True)` 
+ - print all column names: `df.columns`
  - exploring **unique categorical values**: `df.column_name.unique()`
  - unique values for all categorical columns:
 ```
